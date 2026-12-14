@@ -4,4 +4,4 @@ jinja2
 httpx
 mcp>=2.0.0
 python-dotenv
-pydantic
+pydanticC

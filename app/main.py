@@ -1,7 +1,8 @@
 import os
 import httpx
 from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from dotenv import load_dotenv
@@ -11,6 +12,7 @@ from mcp.client.streamable_http import streamable_http_client
 load_dotenv()
 
 app = FastAPI(title="Gabriel Moura | AI & Software Engineering Portfolio")
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
 
 MCP_SERVER_URL = os.getenv(
@@ -48,10 +50,11 @@ async def generate_openai_answer(user_question: str, context: str) -> str:
 
     system_prompt = (
         "You are the interactive AI portfolio assistant for Gabriel Moura, a Software Engineering "
-        "and AI Automation Developer. Answer recruiters' and engineers' questions concisely, "
-        "technically, and professionally using ONLY the retrieved context from Gabriel's MCP "
-        "knowledge base below. If the context does not contain the answer, say so honestly and "
-        "suggest checking Gabriel's GitHub repositories (github.com/GabrielMouraal). "
+        "student and AI & Automation Developer based in João Pessoa, Brazil. Answer recruiters' and "
+        "engineers' questions concisely, technically, and professionally using ONLY the retrieved "
+        "context from Gabriel's MCP knowledge base below. If the context does not contain the answer, "
+        "say so honestly and suggest checking Gabriel's GitHub (github.com/GabrielMouraal) or writing "
+        "to him via the contact form on this page. "
         "Respond in the same language as the user's question (English or Portuguese).\n\n"
         f"--- RETRIEVED MCP KNOWLEDGE BASE CONTEXT ---\n{context}"
     )
@@ -87,6 +90,18 @@ async def home(request: Request):
     return templates.TemplateResponse(request=request, name="index.html")
 
 
+@app.get("/resume")
+async def get_resume():
+    pdf_path = "app/static/resume.pdf"
+    if not os.path.exists(pdf_path):
+        raise HTTPException(status_code=404, detail="Resume PDF not found.")
+    return FileResponse(
+        pdf_path,
+        media_type="application/pdf",
+        filename="Gabriel_Moura_Resume.pdf",
+    )
+
+
 @app.post("/api/chat")
 async def chat_endpoint(payload: ChatRequest):
     question = payload.message.strip()
@@ -98,8 +113,9 @@ async def chat_endpoint(payload: ChatRequest):
     except Exception as exc:
         context = (
             f"MCP server is waking up or temporarily unreachable ({exc}). "
-            "Gabriel Moura builds Python, FastAPI, MCP servers, Hybrid RAG pipelines "
-            "(ChromaDB + BM25), Docker deployments, and AI automation workflows."
+            "Gabriel Moura is a Fullstack & AI Automation Developer with an Associate degree in "
+            "Systems Analysis and Development (UNIESP), studying B.Sc. in Software Engineering (UNINTER), "
+            "and certified in Python Programming by Fundação Bradesco (53h)."
         )
 
     answer = await generate_openai_answer(question, context)
