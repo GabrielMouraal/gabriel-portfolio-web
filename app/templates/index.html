@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Moura — Software Engineering & AI Automation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="font-bold tracking-tight text-lg text-white">Gabriel<span class="text-indigo-400">.dev</span></span>
+      <nav class="flex items-center gap-6 text-sm text-slate-300">
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#mcp-agent" class="hover:text-white transition">Ask MCP Agent</a>
+        <a href="https://github.com/GabrielMouraal" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium transition">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-14 space-y-20">
+
+    <!-- Hero -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Live MCP Knowledge Server Connected
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Software Engineering &amp; <span class="text-indigo-400">AI Automation Developer</span>
+      </h1>
+      <p class="text-slate-300 text-lg max-w-2xl leading-relaxed">
+        I build production-ready AI agents, Hybrid RAG retrieval pipelines, Model Context Protocol (MCP) servers, and backend automation systems using Python, FastAPI, and Docker.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="#mcp-agent" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition">
+          Chat with My Knowledge Base
+        </a>
+        <a href="https://github.com/GabrielMouraal" target="_blank" class="px-5 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 font-medium text-sm transition">
+          Explore GitHub Repositories
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive MCP Chat -->
+    <section id="mcp-agent" class="space-y-4">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Ask My Architecture (Live MCP + Hybrid RAG)</h2>
+        <p class="text-slate-400 text-sm mt-1">
+          Powered by my remote MCP server on Render (<code class="text-indigo-300">ChromaDB + BM25 + GitHub Sync</code>). Ask about my stack, projects, or architectural decisions.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 overflow-hidden shadow-xl">
+        <div id="chat-box" class="h-80 overflow-y-auto p-5 space-y-4 text-sm">
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-xl p-3.5 text-slate-200 max-w-2xl">
+            Hi! I am connected directly to Gabriel's live MCP knowledge server. Ask me anything about his RAG systems, MCP implementations, Python backend experience, or specific repositories.
+          </div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-5 py-2.5 border-t border-slate-800/80 bg-slate-900 flex flex-wrap gap-2">
+          <button onclick="sendQuickPrompt('What experience does Gabriel have with MCP and RAG?')" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            MCP &amp; RAG experience?
+          </button>
+          <button onclick="sendQuickPrompt('Explain the architecture of portfolio-knowledge-mcp.')" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            How does this MCP server work?
+          </button>
+          <button onclick="sendQuickPrompt('Which technologies and tools does Gabriel use in production?')" class="text-xs px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            Production tech stack?
+          </button>
+        </div>
+
+        <!-- Input -->
+        <form id="chat-form" class="p-4 border-t border-slate-800 flex gap-3 bg-slate-950/60">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask a question about Gabriel's projects or engineering background..."
+            class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            required
+          />
+          <button
+            id="send-btn"
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-medium text-sm transition"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Featured Engineering Projects</h2>
+        <p class="text-slate-400 text-sm mt-1">Selected open-source systems built with Python, FastAPI, MCP, and RAG architectures.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <article class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-white">portfolio-knowledge-mcp</h3>
+              <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Live</span>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Streamable HTTP MCP server combining Hybrid RAG (ChromaDB + BM25) with bidirectional GitHub REST API sync and webhook-driven automatic re-indexing.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 text-xs text-slate-400">
+            <span>Python • FastAPI • MCP • ChromaDB • Docker</span>
+            <a href="https://github.com/GabrielMouraal/portfolio-knowledge-mcp" target="_blank" class="text-indigo-400 hover:underline font-medium">Code →</a>
+          </div>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-bold text-lg text-white">agent-hitl-mcp</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Autonomous agent architecture implementing Human-in-the-Loop (HITL) approval gates over Model Context Protocol tools for safe operational execution.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 text-xs text-slate-400">
+            <span>Python • MCP • HITL Workflows</span>
+            <a href="https://github.com/GabrielMouraal/agent-hitl-mcp" target="_blank" class="text-indigo-400 hover:underline font-medium">Code →</a>
+          </div>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-bold text-lg text-white">agent-rag-tecnico-ia</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Technical Retrieval-Augmented Generation agent featuring vector store grounding with automated external knowledge fallback when local confidence is low.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 text-xs text-slate-400">
+            <span>Python • Vector DB • RAG • Fallback Routing</span>
+            <a href="https://github.com/GabrielMouraal/agent-rag-tecnico-ia" target="_blank" class="text-indigo-400 hover:underline font-medium">Code →</a>
+          </div>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-bold text-lg text-white">extrator-documentos-idp-ia &amp; advanced-rag-gcp</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Intelligent Document Processing (IDP) extraction pipeline and cloud-deployed RAG workflows built with Python, Pandas, and GCP services.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 text-xs text-slate-400">
+            <span>Python • IDP • GCP • Pandas</span>
+            <a href="https://github.com/GabrielMouraal" target="_blank" class="text-indigo-400 hover:underline font-medium">Repos →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+    Built by Gabriel Moura • Powered by FastAPI &amp; Model Context Protocol (MCP)
+  </footer>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    function appendMessage(text, isUser = false) {
+      const wrapper = document.createElement("div");
+      wrapper.className = isUser ? "flex justify-end" : "flex justify-start";
+
+      const bubble = document.createElement("div");
+      bubble.className = isUser
+        ? "bg-indigo-600 text-white rounded-xl px-4 py-2.5 max-w-xl whitespace-pre-wrap"
+        : "bg-slate-800/80 border border-slate-700/60 text-slate-200 rounded-xl px-4 py-2.5 max-w-2xl whitespace-pre-wrap";
+      bubble.textContent = text;
+
+      wrapper.appendChild(bubble);
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return bubble;
+    }
+
+    async function sendMessage(message) {
+      appendMessage(message, true);
+      chatInput.value = "";
+      sendBtn.disabled = true;
+      const loadingBubble = appendMessage("Querying MCP server & generating response...", false);
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          loadingBubble.textContent = `Error: ${data.detail || "Failed to fetch response."}`;
+        } else {
+          loadingBubble.textContent = data.reply;
+        }
+      } catch (err) {
+        loadingBubble.textContent = "Network error while contacting the portfolio backend.";
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    function sendQuickPrompt(text) {
+      sendMessage(text);
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = chatInput.value.trim();
+      if (msg) sendMessage(msg);
+    });
+  </script>
+</body>
+</html>
